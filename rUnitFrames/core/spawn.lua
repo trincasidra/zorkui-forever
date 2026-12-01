@@ -143,9 +143,10 @@ if L.F.CreateNamePlateStyle then
   oUF:SetActiveStyle(A.."Nameplate")
   local driver = oUF:SpawnNamePlates(A)
   if driver then
-    if L.C.NamePlateCallback then
-      driver:SetAddedCallback(L.C.NamePlateCallback)
-    end
+    driver:SetAddedCallback(function(frame, event, unit)
+      L.F.UpdateNamePlateStyle(frame, event, unit)
+      if L.C.NamePlateCallback then L.C.NamePlateCallback(frame, event, unit) end
+    end)
     if L.C.NamePlateCVars then
       --skip cvars that do not exist in this client (several were removed/renamed)
       local cvars = {}

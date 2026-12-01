@@ -24,10 +24,10 @@ local GameTooltip, C_AzeriteItem, C_IslandsQueue, C_Reputation, C_QuestLog = Gam
 
 local cfg = {
   scale = 0.9,
-  point = { "TOP", 0, -50 },
+  point = { "TOP", 0, -100 },
   size = { 32, 32 },
   showOnModifier = false,
-  frameVisibilityFunc = nil,s
+  frameVisibilityFunc = nil,
   --fader via OnShow
   fader = {
     fadeInAlpha = 1,
@@ -70,20 +70,17 @@ end
 
 local function AddExperienceProgressBar(current, maximum, rested)
   if type(current) ~= "number" or type(maximum) ~= "number" or maximum <= 0 then return end
-  local percent = math.floor(current / maximum * 100)
-  percent = math.max(0, math.min(100, percent))
-  local filled = math.floor(percent / 5)
+  current = math.max(0, math.min(maximum, current))
+  local filled = math.min(19, math.floor(current / maximum * 20))
   rested = type(rested) == "number" and math.max(0, rested) or 0
   if rested > 0 then
-    local restedPercent = rested / maximum * 100
-    local restedSegments = math.min(20, math.ceil(restedPercent / 5))
-    local displayFilled = math.max(filled, restedSegments)
-    local blueSegments = math.min(restedSegments, displayFilled)
-    local whiteSegments = displayFilled - blueSegments
-    local bar = string.format("[%s|cff00aaff%s|r|cff303030%s|r]", string.rep("#", whiteSegments), string.rep("#", blueSegments), string.rep("#", 20 - displayFilled))
+    local totalSegments = math.min(20, math.ceil(math.min(maximum, current + rested) / maximum * 20))
+    local blueSegments = math.max(0, totalSegments - filled)
+    local bar = string.format("[%s|cff00aaff%s|r|cff303030%s|r]", string.rep("#", filled), string.rep("#", blueSegments), string.rep("#", 20 - filled - blueSegments))
     GameTooltip:AddLine(bar, 1, 1, 1, 1, 1, 1)
   else
-    AddProgressBar(current, maximum)
+    local bar = string.format("[%s|cff303030%s|r]", string.rep("#", filled), string.rep("#", 20 - filled))
+    GameTooltip:AddLine(bar, 1, 1, 1, 1, 1, 1)
   end
 end
 

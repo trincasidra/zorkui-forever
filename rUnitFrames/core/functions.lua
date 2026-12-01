@@ -135,7 +135,12 @@ L.F.UpdateThreat = UpdateThreat
 
 local function CreateText(self,font,size,outline,align,noshadow)
   local text = self:CreateFontString(nil, "ARTWORK") --"BORDER", "OVERLAY"
-  text:SetFont(font or STANDARD_TEXT_FONT, size or 14, outline or "OUTLINE")
+  if font or outline then
+    text:SetFont(font or STANDARD_TEXT_FONT, size or 14, outline or "OUTLINE")
+  else
+    text:SetFontObject(TextStatusBarTextLarge)
+    text:SetTextHeight(size or 14)
+  end
   text:SetJustifyH(align or "LEFT")
   if not noshadow then
     text:SetShadowColor(0,0,0,0.25)
@@ -555,9 +560,9 @@ local auraBackdropEdges = {
 }
 local bleedAuraSpellIDs = {
   --pounce
-  [9005] = true, --rank 1
-  [9823] = true, --rank 2
-  [9827] = true, --rank 3
+  [9007] = true, --rank 1
+  [9824] = true, --rank 2
+  [9826] = true, --rank 3
   --rake
   [1822] = true, --rank 1
   [1823] = true, --rank 2
