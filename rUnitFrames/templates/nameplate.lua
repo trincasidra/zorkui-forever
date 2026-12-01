@@ -19,7 +19,15 @@ local issecretvalue = issecretvalue or function() return false end
 local function UpdateNamePlateStyle(self, event, unit)
   if unit ~= self.__unit then return end
   local reaction = UnitReaction(unit, "player")
-  local nameOnly = not issecretvalue(reaction) and type(reaction) == "number" and reaction >= 4
+  local nameOnly = false
+  if not issecretvalue(reaction) and type(reaction) == "number" then
+    if reaction > 4 then
+      nameOnly = true
+    elseif reaction == 4 then
+      local canAttack = UnitCanAttack("player", unit)
+      nameOnly = not issecretvalue(canAttack) and canAttack == false
+    end
+  end
   local alpha = nameOnly and 0 or 1
   self.Health:SetAlpha(alpha)
   if self.Buffs then self.Buffs:SetAlpha(alpha) end
