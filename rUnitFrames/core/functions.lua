@@ -139,7 +139,7 @@ local function CreateText(self,font,size,outline,align,noshadow)
     text:SetFont(font or STANDARD_TEXT_FONT, size or 14, outline or "OUTLINE")
   else
     text:SetFontObject(TextStatusBarTextLarge)
-    text:SetTextHeight(size or 14)
+    text:SetFontHeight(size or 14)
   end
   text:SetJustifyH(align or "LEFT")
   if not noshadow then
