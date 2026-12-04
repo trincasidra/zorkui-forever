@@ -164,7 +164,10 @@ end
 if L.F.CreateRaidStyle then
   local blizzardRaidFrame = CreateFrame("Frame")
   local function HideBlizzardRaidFrames(self)
-    if InCombatLockdown() or not CompactRaidFrameManager_SetSetting or not CompactRaidFrameManager or not CompactRaidFrameManager.container then return end
+    if not IsLoggedIn() or InCombatLockdown() or not CompactRaidFrameManager_SetSetting or not CompactRaidFrameManager or not CompactRaidFrameManager.container then return end
+    if C_CVar.GetCVar("raidOptionIsShown") ~= nil then
+      C_CVar.SetCVar("raidOptionIsShown", "0")
+    end
     CompactRaidFrameManager_SetSetting("IsShown", false)
     self:UnregisterAllEvents()
   end
