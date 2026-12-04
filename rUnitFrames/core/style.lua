@@ -47,6 +47,7 @@ local function CreateStyle(self)
   self.AdditionalPower = L.F.CreateAdditionalPowerBar(self)
   self.Debuffs = L.F.CreateDebuffs(self)
   self.Buffs = L.F.CreateBuffs(self)
+  self.AuraTrackers = L.F.CreateAuraTrackers(self)
   self.RaidTargetIndicator = L.F.CreateRaidMark(self)
   self.ClassPower = L.F.CreateClassPower(self)
 end

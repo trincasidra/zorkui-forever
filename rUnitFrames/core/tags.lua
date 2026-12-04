@@ -21,6 +21,14 @@ oUF.Tags.SharedEvents["PLAYER_REGEN_DISABLED"] = true
 oUF.Tags.SharedEvents["PLAYER_REGEN_ENABLED"] = true
 oUF.Tags.SharedEvents["PLAYER_ROLES_ASSIGNED"] = true
 
+oUF.Tags.Methods["rUnitFrames:firstName"] = function(unit, realUnit)
+  local name = oUF.Tags.Methods["name"](unit, realUnit)
+  if issecretvalue(name) then return name end
+  if type(name) ~= "string" then return name end
+  return name:match("^%s*(%S+)")
+end
+oUF.Tags.Events["rUnitFrames:firstName"] = "UNIT_NAME_UPDATE"
+
 --UnitHealth is always secret
 oUF.Tags.Methods["rUnitFrames:health"] = function(unit)
   if not UnitIsConnected(unit) then

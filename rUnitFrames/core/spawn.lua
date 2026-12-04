@@ -162,6 +162,18 @@ end
 
 --spawn raid
 if L.F.CreateRaidStyle then
+  local blizzardRaidFrame = CreateFrame("Frame")
+  local function HideBlizzardRaidFrames(self)
+    if InCombatLockdown() or not CompactRaidFrameManager_SetSetting or not CompactRaidFrameManager or not CompactRaidFrameManager.container then return end
+    CompactRaidFrameManager_SetSetting("IsShown", false)
+    self:UnregisterAllEvents()
+  end
+  blizzardRaidFrame:RegisterEvent("PLAYER_LOGIN")
+  blizzardRaidFrame:RegisterEvent("ADDON_LOADED")
+  blizzardRaidFrame:RegisterEvent("PLAYER_REGEN_ENABLED")
+  blizzardRaidFrame:SetScript("OnEvent", HideBlizzardRaidFrames)
+  HideBlizzardRaidFrames(blizzardRaidFrame)
+
   oUF:SetActiveStyle(A.."Raid")
   local setup = L.C.raid.setup
   for i = 1, (NUM_RAID_GROUPS or 8) do

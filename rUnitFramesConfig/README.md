@@ -69,6 +69,7 @@ Any unit can create any of the following elements on unit level.
 * **raidmark**: type:TABLE, raidmark icon config
 * **buffs**: type:TABLE, buff frame config
 * **debuffs**: type:TABLE, debuff frame config
+* **auraTrackers**: party and raid aura indicator settings. 
 
 ### Healthbar attributes
 
@@ -204,6 +205,18 @@ Classbar element for combo points, chi, holy power, etc. Makes sense for the pla
 * **showDuration**, **showBuffBorder**, **showDebuffBorder**, **showStealableBorder**: type:BOOLEAN, optional oUF 14 aura button widgets
 * **PostCreateButton**: type:FUNCTION, optional `function(element, button)` to style aura buttons (replaces PostCreateAura)
 * ~~CustomFilter~~: removed. With oUF 14 / WoW Forever aura data is secret, auras are filtered by the client through **filter** only.
+
+### Aura Tracker attributes
+
+* **enabled**: type:BOOLEAN, enable/disable element
+* **size**: type:NUMBER, indicator size, value is applied to both width and height
+* **shape**: type:STRING, shape of the aura indicator. "CIRCLE" or "SQUARE"
+* **filter**: type:STRING, aura filter handled by the client (e.g. "HARMFUL|PLAYER", "HELPFUL|RAID"). Defaults to "HELPFUL" on buffs and "HARMFUL" on debuffs.
+* **point**: type:TABLE, configuration for each indicator
+  * name: type:STRING, name of the indicator, normally the buff to track
+  * point: type:TABLE, which point of the health frame the indicator anchors to
+  * color: type:TABLE, rgb color of the indicator
+  * spellIDs: type:TABLE, key-value pairs for each buff id that should be tracked, where the key is the spell id and the value is a boolean to determine if its active
 
 ## Special cases
 

@@ -747,6 +747,73 @@ local function CreateDebuffs(self)
 end
 L.F.CreateDebuffs = CreateDebuffs
 
+local function CreateAuraTrackers(self)
+  local cfg = self.cfg.auraTrackers
+  if not cfg or not cfg.enabled then return end
+
+  local create = self.CreateAurasElement or self.CreateAuras
+  if not create then return end
+  local elements = {}
+  for _, indicator in ipairs(cfg.indicators or {}) do
+    if indicator.spellIDs and next(indicator.spellIDs) then
+      local element = create(self, {initialAnchor = "TOPLEFT", layoutLimit = cfg.size})
+      element:EnableMouse(false)
+      element:SetSize(cfg.size, cfg.size)
+      SetPoint(element, self, indicator.point)
+      if self.Health and self.Health.rTextFrame then
+        element:SetFrameLevel(self.Health.rTextFrame:GetFrameLevel() + 1)
+      end
+      element.size = cfg.size
+      element.maxFrameCount = 1
+      element.showCount = true
+      element.disableMouse = true
+      element.PostCreateButton = function(_, button)
+        local backdrop = button:CreateTexture(nil, "BACKGROUND")
+        backdrop:SetPoint("TOPLEFT", button, "TOPLEFT", -2, 2)
+        backdrop:SetPoint("BOTTOMRIGHT", button, "BOTTOMRIGHT", 2, -2)
+        backdrop:SetColorTexture(0, 0, 0, 0.8)
+        local color = button:CreateTexture(nil, "ARTWORK")
+        color:SetAllPoints(button)
+        color:SetColorTexture(unpack(indicator.color))
+        if cfg.shape == "CIRCLE" then
+          local backdropMask = button:CreateMaskTexture()
+          backdropMask:SetTexture("Interface\\CharacterFrame\\TempPortraitAlphaMask", "CLAMPTOBLACKADDITIVE", "CLAMPTOBLACKADDITIVE")
+          backdropMask:SetAllPoints(backdrop)
+          backdrop:AddMaskTexture(backdropMask)
+          local mask = button:CreateMaskTexture()
+          mask:SetTexture("Interface\\CharacterFrame\\TempPortraitAlphaMask", "CLAMPTOBLACKADDITIVE", "CLAMPTOBLACKADDITIVE")
+          mask:SetAllPoints(button)
+          color:AddMaskTexture(mask)
+          if button.Icon then button.Icon:AddMaskTexture(mask) end
+          if button.Cooldown then
+            button.Cooldown:SetSwipeTexture("Interface\\CharacterFrame\\TempPortraitAlphaMask")
+          end
+        end
+        if button.Cooldown then
+          button.Cooldown:SetHideCountdownNumbers(true)
+          button.Cooldown:SetDrawEdge(false)
+        end
+        if button.Count then
+          button.Count:SetFontObject(TextStatusBarTextLarge)
+          button.Count:SetFontHeight(12)
+          button.Count:ClearAllPoints()
+          if cfg.shape == "CIRCLE" then
+            button.Count:SetPoint("CENTER", button, "CENTER")
+          else
+            button.Count:SetPoint("BOTTOMRIGHT", 0, 0)
+          end
+        end
+      end
+      element:AddGroup(cfg.filter or "HELPFUL|PLAYER", {
+        candidateFilters = {includeSpellIDs = indicator.spellIDs},
+      })
+      elements[#elements + 1] = element
+    end
+  end
+  return elements
+end
+L.F.CreateAuraTrackers = CreateAuraTrackers
+
 local function UnitFrameOnEnter(self)
   if GameTooltip:IsForbidden() then return end
   local unit = self.__unit or SecureButton_GetUnit(self)
