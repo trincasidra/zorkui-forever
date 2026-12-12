@@ -1,4 +1,3 @@
-
 -- rTooltip: core
 -- zork, 2018
 
@@ -157,6 +156,10 @@ local function OnTooltipSetUnit(self)
     local isAFK = UnitIsAFK(unit)
     if not issecretvalue(isAFK) and isAFK then
       self:AppendText((" |cff%s<AFK>|r"):format(cfg.afkColorHex))
+    end
+    local itemLevel = L.GetItemLevel(unit)
+    if itemLevel then
+      self:AddLine(("iLvl %.1f"):format(itemLevel), 0.9, 0.9, 0.9)
     end
   end
   --dead?

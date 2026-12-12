@@ -29,6 +29,16 @@ oUF.Tags.Methods["rUnitFrames:firstName"] = function(unit, realUnit)
 end
 oUF.Tags.Events["rUnitFrames:firstName"] = "UNIT_NAME_UPDATE"
 
+oUF.Tags.Methods["rUnitFrames:lowerLevel"] = function(unit)
+  local level, playerLevel = UnitLevel(unit), UnitLevel("player")
+  if issecretvalue(level) or issecretvalue(playerLevel) then return end
+  if type(level) == "number" and type(playerLevel) == "number" and level > 0 and level < playerLevel then
+    local color = GetCreatureDifficultyColor(level)
+    return ("|cff%02x%02x%02x%d|r"):format(math.floor(color.r * 255), math.floor(color.g * 255), math.floor(color.b * 255), level)
+  end
+end
+oUF.Tags.Events["rUnitFrames:lowerLevel"] = "UNIT_LEVEL PLAYER_LEVEL_UP"
+
 --UnitHealth is always secret
 oUF.Tags.Methods["rUnitFrames:health"] = function(unit)
   if not UnitIsConnected(unit) then

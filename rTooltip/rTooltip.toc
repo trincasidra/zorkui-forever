@@ -3,5 +3,7 @@
 ## Title: rTooltip
 ## Notes: Tooltip enhancements
 ## RequiredDeps: rLib
+## SavedVariables: rTooltipItemLevelCache
 
+itemlevel.lua
 core.lua

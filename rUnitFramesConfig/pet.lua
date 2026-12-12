@@ -17,7 +17,7 @@ L.C.pet = {
   size = {130,26},
   point = {"TOPLEFT","rUnitFramesPlayer","BOTTOMLEFT",0,-14},
   scale = 1*L.C.globalscale,
-  frameVisibility = "[nocombat,nomod,@target,noexists][@pet,noexists] hide; show",
+  frameVisibility = "[@pet,noexists] hide; show",
   --fader via OnShow
   fader = {
     fadeInAlpha = 1,
@@ -44,9 +44,16 @@ L.C.pet = {
       },
       size = 16,
       align = "CENTER",
-      tag = "[name]",
+      tag = "[rUnitFrames:lowerLevel<$ ][name]",
     },
     debuffHighlight = false,
+  },
+  happiness = {
+    enabled = true,
+    point = "BOTTOMRIGHT",
+    relativePoint = "BOTTOMRIGHT",
+    offset = {5, -5},
+    size = {16, 16},
   },
   --raidmark
   raidmark = {
